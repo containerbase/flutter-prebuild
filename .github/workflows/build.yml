@@ -35,7 +35,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@257b3e12ab9059a54a02565d69beceb4fe3f5243 # v5.5.1
+        uses: containerbase/internal-tools/setup@25008be43be8b812555f436e7de14642b8ad7a8b # v5.5.2
         with:
           save-cache: true
 
@@ -103,7 +103,7 @@ jobs:
           show-progress: false
 
       - name: binary-builder
-        uses: containerbase/internal-tools@257b3e12ab9059a54a02565d69beceb4fe3f5243 # v5.5.1
+        uses: containerbase/internal-tools@25008be43be8b812555f436e7de14642b8ad7a8b # v5.5.2
         with:
           command: binary-builder
           dry-run: ${{github.ref_name != 'main'}}

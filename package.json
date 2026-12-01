@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "husky": "9.1.7",
-    "lint-staged": "17.6.2",
+    "lint-staged": "17.6.3",
     "npm-run-all2": "9.1.0",
     "oxfmt": "0.80.0"
   },

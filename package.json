@@ -6,7 +6,9 @@
   "repository": "https://github.com/containerbase/flutter-prebuild.git",
   "type": "module",
   "scripts": {
-    "lint": "run-s oxfmt",
+    "lint": "run-s oxfmt lint:markdown",
+    "lint:markdown": "markdownlint-cli2 '**/*.md'",
+    "lint-fix:markdown": "markdownlint-cli2 --fix '**/*.md'",
     "prepare": "husky",
     "oxfmt": "oxfmt --check",
     "oxfmt-fix": "oxfmt"
@@ -14,8 +16,12 @@
   "devDependencies": {
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
+    "markdownlint-cli2": "0.24.2",
     "npm-run-all2": "9.1.0",
     "oxfmt": "0.80.0"
+  },
+  "peerDependencies": {
+    "markdownlint": "*"
   },
   "engines": {
     "node": "^22.11.0  || >=24.11.0",

@@ -1,0 +1,44 @@
+name: build-pr
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      # runs the build skipped for drafts
+      - ready_for_review
+      # cancels a running build
+      - converted_to_draft
+      # the `ci:skip-build` label skips or restores the build
+      - labeled
+      - unlabeled
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: write
+      checks: write
+      pull-requests: read
+
+  # required check
+  success:
+    needs:
+      - build
+    runs-on: ubuntu-slim
+    timeout-minutes: 1
+    if: always()
+    steps:
+      - name: Fail for failed or cancelled build
+        if: |
+          needs.build.result == 'failure' ||
+          needs.build.result == 'cancelled'
+        run: exit 1

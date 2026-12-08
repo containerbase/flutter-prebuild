@@ -1,25 +1,34 @@
 name: build
 
+# called by `build-pr.yml` and `build-push.yml`, which also hold the required
+# `success` check
 on:
-  push:
-    branches:
-      - main
+  workflow_call:
 
-  pull_request:
-
-  merge_group:
-
-  schedule:
-    - cron: '0 1 * * *'
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.number || github.ref_name }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
+# no workflow `permissions`: every job sets its own
 
 jobs:
+  setup:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # labels of the merge group pull requests
+    outputs:
+      skip-build: ${{ steps.changes.outputs.skip-build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          show-progress: false
+
+      # pull requests and merge groups which only change docs or repo
+      # settings, or have the `ci:skip-build` label, skip the build; pushes and
+      # scheduled runs always build, see `.github/build-skip-paths`
+      - name: Check for changes that don't need the build
+        id: changes
+        uses: containerbase/internal-tools/changes@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+
   lint:
     # the scheduled builds only pick up new releases, the code is already linted
     if: github.event_name != 'schedule'
@@ -74,9 +83,14 @@ jobs:
 
   build:
     needs:
+      - setup
       - lint
-    # also run when lint was skipped on schedule
-    if: ${{ !cancelled() && !failure() }}
+    # also run when lint was skipped on schedule; skipped for draft pull
+    # requests and changes which don't need it, see `setup`
+    if: |
+      !cancelled() && !failure() &&
+      github.event.pull_request.draft != true &&
+      needs.setup.outputs.skip-build != 'true'
     runs-on: ${{ matrix.arch.os }}
     timeout-minutes: 60
     name: build (${{ matrix.arch.name }})
@@ -108,22 +122,3 @@ jobs:
           command: binary-builder
           dry-run: ${{github.ref_name != 'main'}}
           token: ${{ secrets.GITHUB_TOKEN }}
-
-  success:
-    runs-on: ubuntu-slim
-    needs:
-      - lint
-      - build
-    timeout-minutes: 1
-    if: always()
-    steps:
-      - name: Fail for failed or cancelled build
-        if: |
-          needs.build.result == 'failure' ||
-          needs.build.result == 'cancelled'
-        run: exit 1
-      - name: Fail for failed or cancelled lint
-        if: |
-          needs.lint.result == 'failure' ||
-          needs.lint.result == 'cancelled'
-        run: exit 1

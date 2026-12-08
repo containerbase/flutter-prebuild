@@ -1,0 +1,4 @@
+rules:
+  # the reusable workflow is referenced with `./`, like in the other containerbase repos
+  self-repository:
+    disable: true

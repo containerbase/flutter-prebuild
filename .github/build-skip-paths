@@ -1,0 +1,7 @@
+^renovate\.Dockerfile$
+\.md$
+^LICENSE$
+^\.editorconfig$
+^\.github/renovate\.json$
+^\.github/build-skip-paths$
+^\.github/zizmor\.yml$

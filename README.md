@@ -1,6 +1,6 @@
 # containerbase Flutter releases
 
-[![build](https://github.com/containerbase/flutter-prebuild/actions/workflows/build.yml/badge.svg)](https://github.com/containerbase/flutter-prebuild/actions/workflows/build.yml?query=branch%3Amain)
+[![build](https://github.com/containerbase/flutter-prebuild/actions/workflows/build-push.yml/badge.svg?branch=main)](https://github.com/containerbase/flutter-prebuild/actions/workflows/build-push.yml?query=branch%3Amain)
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/containerbase/flutter-prebuild)
 ![License: MIT](https://img.shields.io/github/license/containerbase/flutter-prebuild)
 

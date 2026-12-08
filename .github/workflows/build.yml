@@ -27,7 +27,7 @@ jobs:
       # scheduled runs always build, see `.github/build-skip-paths`
       - name: Check for changes that don't need the build
         id: changes
-        uses: containerbase/internal-tools/changes@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+        uses: containerbase/internal-tools/changes@acbe6b115db8606c406d2bdf51701cb02d4236f5 # v5.5.6
 
   lint:
     # the scheduled builds only pick up new releases, the code is already linted
@@ -44,7 +44,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+        uses: containerbase/internal-tools/setup@acbe6b115db8606c406d2bdf51701cb02d4236f5 # v5.5.6
         with:
           save-cache: true
 
@@ -117,7 +117,7 @@ jobs:
           show-progress: false
 
       - name: binary-builder
-        uses: containerbase/internal-tools@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+        uses: containerbase/internal-tools@acbe6b115db8606c406d2bdf51701cb02d4236f5 # v5.5.6
         with:
           command: binary-builder
           dry-run: ${{github.ref_name != 'main'}}

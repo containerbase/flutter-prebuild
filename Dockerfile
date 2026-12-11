@@ -1,6 +1,6 @@
 
 
-FROM ghcr.io/containerbase/base:15.1.26@sha256:aaa88b1a5240bb89d6934b1c01d486dcad185960cbdaa21949fcba1455c462d3
+FROM ghcr.io/containerbase/base:15.1.27@sha256:a39e58ff4dab03e6ab48594052bb4d22548af97b9955f10199ad191534669360
 
 
 ENTRYPOINT [ "dumb-init", "--", "builder.sh" ]
